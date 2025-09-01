@@ -1,0 +1,433 @@
+:root {
+    --primary-color: #4CAF50;
+    --secondary-color: #2196F3;
+    --background-color: #f4f7f6;
+    --text-color: #333;
+    --light-text-color: #777;
+    --card-background: #ffffff;
+    --border-color: #ddd;
+    --font-family-sans: 'Roboto', sans-serif;
+    --font-family-serif: 'Merriweather', serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@300;400;700&display=swap');
+
+/* Styles généraux */
+body {
+    font-family: var(--font-family-sans);
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    text-align: center;
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #1976D2;
+}
+
+/* Titres */
+h1 {
+    font-family: var(--font-family-serif);
+    color: var(--primary-color);
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-family: var(--font-family-sans);
+    color: var(--text-color);
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+#stats h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* En-tête */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-family: var(--font-family-serif);
+    font-size: 2.2rem;
+    color: white;
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+header nav ul li a:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+header button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+header button:hover {
+    background-color: #1976D2;
+}
+
+/* Contenu principal */
+main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    background-color: var(--card-background);
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+section {
+    margin-bottom: 3rem;
+}
+
+/* Tableau de bord */
+#dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    justify-content: center;
+}
+
+.containers-dashboard {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+.containers-dashboard:hover {
+    transform: translateY(-5px);
+}
+
+.containers-dashboard p {
+    margin: 0.5rem 0;
+    color: var(--light-text-color);
+    font-size: 1rem;
+}
+
+.containers-dashboard p span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 0.5rem;
+}
+
+#action-electrovanne button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+#action-electrovanne button:hover {
+    background-color: #43A047;
+    transform: translateY(-2px);
+}
+
+#action-electrovanne button:active {
+    transform: translateY(0);
+}
+
+#action-electrovanne button:disabled {
+    background-color: #A5D6A7;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+}
+
+#action-electrovanne button span {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 2rem;
+}
+
+/* Statistiques (graphiques) */
+#charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.chart {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+.chart:hover {
+    transform: translateY(-5px);
+}
+
+canvas {
+    max-width: 100%;
+    height: 250px;
+}
+
+/* Pied de page */
+footer {
+    background-color: var(--text-color);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    font-size: 0.9rem;
+}
+
+/* Page de connexion */
+body.login-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+}
+
+body.login-page h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+body.login-page h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0;
+}
+
+body.login-page h2::after {
+    content: none;
+}
+
+#login-form {
+    background-color: var(--card-background);
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+#login-form p {
+    color: var(--light-text-color);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+#login-form div {
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 700;
+    width: 100%;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 1rem;
+}
+
+button[type="submit"]:hover {
+    background-color: #43A047;
+    transform: translateY(-2px);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    main {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+
+    #dashboard, #charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    header nav ul li a, header button {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .containers-dashboard p span {
+        font-size: 1.5rem;
+    }
+
+    #action-electrovanne button {
+        padding: 1rem 1.5rem;
+        font-size: 1.2rem;
+    }
+
+    #action-electrovanne button span {
+        font-size: 1.8rem;
+    }
+
+    #login-form {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.9rem;
+    }
+
+    button[type="submit"] {
+        padding: 0.8rem 1.2rem;
+        font-size: 1rem;
+    }
+}
+.status-online {
+    color: green;
+    font-weight: bold;
+}
+.status-offline {
+    color: red;
+    font-weight: bold;
+}
+.valve-open {
+    color: green;
+    font-weight: bold;
+}
+.valve-closed {
+    color: red;
+    font-weight: bold;
+}
+#btn-electrovanne:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
